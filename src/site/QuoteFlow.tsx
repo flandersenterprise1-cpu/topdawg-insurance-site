@@ -24,8 +24,13 @@ export const PRODUCTS: { id: string; line: LineId; label: string; hint: string; 
   { id: "supplemental", line: "health", label: "Supplemental", hint: "Dental, vision, hospital indemnity", team: "life-health" },
 ];
 
+/** Required: calls and email about this request. Texts have their own, optional consent below (carrier A2P rules). */
 export const CONSENT_TEXT =
-  "By checking this box, I agree that Top Dawg Financial and its licensed agents may contact me at the phone number and email I provided about the coverage I requested, including by calls and text messages that may use automated technology or prerecorded voice. Consent is not a condition of purchase. Message and data rates may apply. I can opt out at any time by replying STOP or telling an agent.";
+  `By checking this box, I agree that ${site.brand} (${site.dba}) and its licensed agents may contact me by phone and email at the number and email I provided about the coverage I requested. Calls may use automated technology or a prerecorded voice. Consent is not a condition of purchase. I can opt out at any time by telling an agent.`;
+
+/** Optional, separate, never pre-checked: text messages. Wording follows carrier A2P 10DLC requirements. */
+export const SMS_CONSENT_TEXT =
+  `Optional: I agree to receive text messages from ${site.dba} (${site.brand}) about my quote request, appointments and policy service at the number I provided. Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out. Consent is not a condition of purchase.`;
 
 type Step = 1 | 2 | 3 | 4;
 
@@ -76,6 +81,7 @@ export default function QuoteFlow() {
   const [detail, setDetail] = useState("");
   const [f, setF] = useState({ first: "", last: "", phone: "", email: "", best: "Any time" });
   const [consent, setConsent] = useState(false);
+  const [smsConsent, setSmsConsent] = useState(false);
   const [trap, setTrap] = useState(""); // hidden honeypot; people never see it
   const [errs, setErrs] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
@@ -140,6 +146,8 @@ export default function QuoteFlow() {
       contact_consent: true,
       consent_text: CONSENT_TEXT,
       consent_at: now,
+      sms_consent: smsConsent,
+      sms_consent_text: smsConsent ? SMS_CONSENT_TEXT : null,
       availability_version: a.updated,
       quote_type: "request (agent follow-up, no live carrier quote)",
       company_website: trap,
@@ -329,6 +337,10 @@ export default function QuoteFlow() {
               <span>{CONSENT_TEXT} See our <Link href="/privacy">privacy notice</Link>.</span>
             </label>
             {errs.consent && <span className="err">{errs.consent}</span>}
+            <label className="consent" htmlFor="q-sms-consent">
+              <input id="q-sms-consent" type="checkbox" checked={smsConsent} onChange={(e) => setSmsConsent(e.target.checked)} />
+              <span>{SMS_CONSENT_TEXT} See our <Link href="/sms-terms">SMS terms</Link> and <Link href="/privacy">privacy notice</Link>.</span>
+            </label>
             {errs.form && <span className="err" role="alert">{errs.form}</span>}
             <div className="q-actions">
               <button type="button" className="btn btn-text" onClick={() => setStep(2)}>

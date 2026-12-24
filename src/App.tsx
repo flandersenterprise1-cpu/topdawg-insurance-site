@@ -5,7 +5,7 @@ import Layout from "./site/Layout";
 import { isPreview } from "./site/config";
 import Home from "./pages/Home";
 import { Auto, Business, Health, HomeInsurance, Life, Personal } from "./pages/Coverage";
-import { About, Contact, Licensing, NotFound, Privacy, Quote, StateDetail, States } from "./pages/Pages";
+import { About, Contact, Licensing, NotFound, Privacy, Quote, SmsTerms, StateDetail, States } from "./pages/Pages";
 
 
 function Routes() {
@@ -26,6 +26,7 @@ function Routes() {
         <Route path="/quote" component={Quote} />
         <Route path="/licensing" component={Licensing} />
         <Route path="/privacy" component={Privacy} />
+        <Route path="/sms-terms" component={SmsTerms} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

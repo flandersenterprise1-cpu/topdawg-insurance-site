@@ -309,8 +309,31 @@ export function Privacy() {
           <p><strong>What we collect.</strong> When you request a quote or contact us, we collect what you enter: your name, phone, email, ZIP code or state, the coverage you’re interested in, and any details you add. We also record when you submitted it and whether you agreed to be contacted.</p>
           <p><strong>How we use it.</strong> To respond to your request, prepare quotes with insurance carriers we’re appointed with, service your policy, and meet legal and licensing requirements.</p>
           <p><strong>Who we share it with.</strong> Licensed members of our team, insurance carriers you ask us to quote with, and service providers that run our systems. We don’t sell your personal information.</p>
+          <p><strong>Text messages.</strong> We text you only if you agree to it. Mobile phone numbers and text message consent are never shared with or sold to third parties or affiliates for their marketing or promotional purposes. Service providers that send our messages use them only to deliver them. See our <Link href="/sms-terms">SMS terms</Link>.</p>
           <p><strong>Contact preferences.</strong> You can withdraw consent to calls or texts at any time by replying STOP, telling an agent, or emailing <EmailLink />.</p>
           <p><strong>Questions.</strong> Call {site.phone} or email <EmailLink />.</p>
+        </div>
+      </section>
+    </>
+  );
+}
+
+/* ============================== SMS TERMS ============================== */
+export function SmsTerms() {
+  useMeta(`SMS Terms | ${site.brand}`, `Text message terms for ${site.dba} (${site.brand}).`);
+  return (
+    <>
+      <PageHero eyebrow="Legal" crumb="SMS terms" title="Text message terms" />
+      <section className="sec">
+        <div className="wrap prose stack-sm">
+          <p><strong>Program.</strong> {site.dba} ({site.brand}){site.legalName ? `, a DBA of ${site.legalName},` : ""} sends text messages about quote requests, appointments, and policy service to people who agree to receive them.</p>
+          <p><strong>How you join.</strong> By checking the optional text message box on our quote request form, or by telling a licensed agent that you want texts. Consent is not a condition of purchase.</p>
+          <p><strong>What you’ll get.</strong> Replies to your request, appointment confirmations and reminders, and updates about your quote or policy. Message frequency varies.</p>
+          <p><strong>Cost.</strong> Message and data rates may apply.</p>
+          <p><strong>Help.</strong> Reply HELP, call {site.phone}, or email <EmailLink />.</p>
+          <p><strong>Stop.</strong> Reply STOP at any time to stop receiving texts. You’ll get one message confirming you’re unsubscribed, and no more after that. Reply START to join again.</p>
+          <p><strong>Carriers.</strong> Mobile carriers are not liable for delayed or undelivered messages.</p>
+          <p><strong>Privacy.</strong> Mobile phone numbers and text message consent are never shared with or sold to third parties or affiliates for marketing. See our <Link href="/privacy">privacy notice</Link>.</p>
         </div>
       </section>
     </>
