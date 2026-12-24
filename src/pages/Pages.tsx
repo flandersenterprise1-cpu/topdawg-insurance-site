@@ -320,13 +320,13 @@ export function Privacy() {
 
 /* ============================== SMS TERMS ============================== */
 export function SmsTerms() {
-  useMeta(`SMS Terms | ${site.brand}`, `Text message terms for ${site.dba} (${site.brand}).`);
+  useMeta(`SMS Terms | ${site.brand}`, `Text message terms for ${site.smsBrand} (${site.brand}).`);
   return (
     <>
       <PageHero eyebrow="Legal" crumb="SMS terms" title="Text message terms" />
       <section className="sec">
         <div className="wrap prose stack-sm">
-          <p><strong>Program.</strong> {site.dba} ({site.brand}){site.legalName ? `, a DBA of ${site.legalName},` : ""} sends text messages about quote requests, appointments, and policy service to people who agree to receive them.</p>
+          <p><strong>Program.</strong> {site.smsBrand} ({site.brand}){site.legalName ? `, a DBA of ${site.legalName},` : ""} sends text messages about quote requests, appointments, and policy service to people who agree to receive them.</p>
           <p><strong>How you join.</strong> By checking the optional text message box on our quote request form, or by telling a licensed agent that you want texts. Consent is not a condition of purchase.</p>
           <p><strong>What you’ll get.</strong> Replies to your request, appointment confirmations and reminders, and updates about your quote or policy. Message frequency varies.</p>
           <p><strong>Cost.</strong> Message and data rates may apply.</p>

@@ -26,11 +26,11 @@ export const PRODUCTS: { id: string; line: LineId; label: string; hint: string; 
 
 /** Required: calls and email about this request. Texts have their own, optional consent below (carrier A2P rules). */
 export const CONSENT_TEXT =
-  `By checking this box, I agree that ${site.brand} (${site.dba}) and its licensed agents may contact me by phone and email at the number and email I provided about the coverage I requested. Calls may use automated technology or a prerecorded voice. Consent is not a condition of purchase. I can opt out at any time by telling an agent.`;
+  `By checking this box, I agree that ${site.brand} (${site.smsBrand}) and its licensed agents may contact me by phone and email at the number and email I provided about the coverage I requested. Calls may use automated technology or a prerecorded voice. Consent is not a condition of purchase. I can opt out at any time by telling an agent.`;
 
 /** Optional, separate, never pre-checked: text messages. Wording follows carrier A2P 10DLC requirements. */
 export const SMS_CONSENT_TEXT =
-  `Optional: I agree to receive text messages from ${site.dba} (${site.brand}) about my quote request, appointments and policy service at the number I provided. Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out. Consent is not a condition of purchase.`;
+  `Optional: I agree to receive text messages from ${site.smsBrand} (${site.brand}) about my quote request, appointments and policy service at the number I provided. Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out. Consent is not a condition of purchase.`;
 
 type Step = 1 | 2 | 3 | 4;
 

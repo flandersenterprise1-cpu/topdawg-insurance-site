@@ -10,6 +10,8 @@ export const site = {
   /** DBA confirmed Nov 7. */
   /** DBA exactly as registered on the CDI record. Used in legal disclosures only. */
   dba: "Top Dawg Insurance",
+  /** Registered DBA used for text messaging (A2P 10DLC brand). Owner-confirmed Dec 25: "Top Dawg Insurance Services". */
+  smsBrand: "Top Dawg Insurance Services",
   /** Legal entity (client-confirmed Nov 7). */
   legalName: "Flanders Enterprise LLC" as string | null,
   domain: "topdawgfinancial.com",
