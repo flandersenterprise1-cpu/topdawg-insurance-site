@@ -42,8 +42,11 @@ jobs:
       - name: SPA fallback (serve index.html for unknown routes)
         run: |
           cp dist/index.html dist/404.html
-          # Legal pages answer 200 (not the 404 fallback): carrier A2P reviewers check these URLs.
-          for p in privacy sms-terms; do mkdir -p "dist/$p" && cp dist/index.html "dist/$p/index.html"; done
+          # Every fixed page answers 200 (not the 404 fallback). Carrier A2P reviewers check the opt-in form (/quote)
+          # and the legal pages, and search engines index the rest. /states/<code> pages still use the fallback.
+          for p in personal auto home-insurance business life health about states contact quote licensing privacy sms-terms; do
+            mkdir -p "dist/$p" && cp dist/index.html "dist/$p/index.html"
+          done
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
