@@ -90,6 +90,7 @@ function Footer() {
             <li><Link href="/contact">Customer service</Link></li>
             <li><Link href="/licensing">Licensing</Link></li>
             <li><Link href="/privacy">Privacy</Link></li>
+            <li><Link href="/sms-terms">SMS terms</Link></li>
           </ul>
         </div>
         <div>
